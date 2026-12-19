@@ -189,23 +189,6 @@ export default function LoginView({ courses, onLoginSuccess, notify }) {
                   </button>
                 </div>
               </form>
-
-              <div
-                style={{
-                  marginTop: 18,
-                  padding: '10px 12px',
-                  background: '#f8fafc',
-                  border: '1px solid #e2e8f0',
-                  borderRadius: 8,
-                  fontSize: 12,
-                  color: '#475569',
-                }}
-              >
-                <strong>Demo Logins:</strong> Student <code>U21ME24S0015</code> / <code>pes123</code> ·
-                Teacher <code>teacher01</code> / <code>teacher123</code> ·
-                Principal <code>principal001</code> / <code>principal123</code> ·
-                Admin <code>admin01</code> / <code>admin123</code>
-              </div>
             </>
           ) : (
             <>
