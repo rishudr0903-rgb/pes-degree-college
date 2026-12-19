@@ -47,9 +47,6 @@ router.get('/', authenticateToken, async (req, res) => {
       if (semester !== 'ALL') {
         materials = materials.filter((m) => m.semester === stuSem);
       }
-      if (stuSubjects.length > 0) {
-        materials = materials.filter((m) => stuSubjects.includes(String(m.subject || '').toUpperCase()));
-      }
       if (subject && subject !== 'ALL') {
         materials = materials.filter((m) => String(m.subject || '').toUpperCase() === String(subject).toUpperCase());
       }
@@ -63,8 +60,11 @@ router.get('/', authenticateToken, async (req, res) => {
         );
       }
 
+      // Strip heavy fileData from list response
+      const safeMaterials = materials.map(({ fileData, ...rest }) => rest);
+
       return res.json({
-        materials,
+        materials: safeMaterials,
         studentContext: {
           course: stuCourse,
           semester: student?.semester || 'I',
@@ -98,7 +98,8 @@ router.get('/', authenticateToken, async (req, res) => {
       );
     }
 
-    return res.json({ materials });
+    const safeMaterials = materials.map(({ fileData, ...rest }) => rest);
+    return res.json({ materials: safeMaterials });
   } catch (err) {
     console.error('Load materials error:', err);
     return res.status(500).json({ error: 'Failed to load study materials.' });
@@ -131,6 +132,11 @@ router.post(
         return res.status(400).json({ error: 'Title and Subject are required.' });
       }
 
+      const fileData =
+        req.file.size <= 12 * 1024 * 1024
+          ? fs.readFileSync(req.file.path).toString('base64')
+          : '';
+
       const material = await db.studyMaterials.create({
         title: cleanTitle,
         description: String(description || '').trim(),
@@ -141,14 +147,16 @@ router.post(
         originalName: req.file.originalname,
         mimeType: req.file.mimetype,
         fileSize: req.file.size,
+        fileData,
         uploadedBy: req.user.username,
         uploadedByName: req.user.fullName,
         uploadedByRole: req.user.role,
       });
 
+      const { fileData: _ignored, ...safeMaterial } = material;
       return res.status(201).json({
         message: `"${cleanTitle}" uploaded for ${cleanCourse} Sem ${cleanSemester} (${cleanSubject}).`,
-        material,
+        material: safeMaterial,
       });
     } catch (err) {
       console.error('Upload material error:', err);
@@ -173,17 +181,26 @@ router.get('/:id/download', authenticateToken, async (req, res) => {
     }
 
     const filePath = path.join(UPLOAD_DIR, material.fileName);
-    if (!fs.existsSync(filePath)) {
-      return res.status(404).json({ error: 'File no longer exists on server.' });
+    if (fs.existsSync(filePath)) {
+      if (req.query.inline === 'true') {
+        res.setHeader('Content-Type', material.mimeType || 'application/octet-stream');
+        res.setHeader('Content-Disposition', `inline; filename="${material.originalName}"`);
+        return res.sendFile(filePath);
+      }
+      return res.download(filePath, material.originalName);
     }
 
-    if (req.query.inline === 'true') {
+    if (material.fileData) {
+      const buf = Buffer.from(material.fileData, 'base64');
       res.setHeader('Content-Type', material.mimeType || 'application/octet-stream');
-      res.setHeader('Content-Disposition', `inline; filename="${material.originalName}"`);
-      return res.sendFile(filePath);
+      res.setHeader(
+        'Content-Disposition',
+        `${req.query.inline === 'true' ? 'inline' : 'attachment'}; filename="${material.originalName}"`
+      );
+      return res.send(buf);
     }
 
-    return res.download(filePath, material.originalName);
+    return res.status(404).json({ error: 'File no longer exists on server.' });
   } catch (err) {
     return res.status(500).json({ error: 'Download failed.' });
   }

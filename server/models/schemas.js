@@ -105,6 +105,7 @@ const studyMaterialSchema = new mongoose.Schema(
     originalName: { type: String, required: true },
     mimeType: { type: String, required: true },
     fileSize: { type: Number, default: 0 },
+    fileData: { type: String, default: '' },
     uploadedBy: { type: String, required: true },
     uploadedByName: { type: String, default: '' },
     uploadedByRole: { type: String, enum: ['teacher', 'principal', 'admin'], required: true },
