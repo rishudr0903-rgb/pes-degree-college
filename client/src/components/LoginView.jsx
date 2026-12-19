@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { GraduationCap, Shield, BookOpen, UserCheck, Mail, KeyRound, ArrowLeft } from 'lucide-react';
+import { GraduationCap, Shield, BookOpen, UserCheck, Mail, KeyRound, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { apiFetch, setToken } from '../api';
 
 const ROLE_CONFIG = {
@@ -14,6 +14,8 @@ export default function LoginView({ courses, onLoginSuccess, notify }) {
   const [course, setCourse] = useState(courses[0]?.code || 'BCA');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
   // Forgot password state
@@ -162,14 +164,36 @@ export default function LoginView({ courses, onLoginSuccess, notify }) {
 
                 <div className="form-group">
                   <label>Password</label>
-                  <input
-                    className="form-control"
-                    type="password"
-                    placeholder="Enter your password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                  />
+                  <div style={{ position: 'relative' }}>
+                    <input
+                      className="form-control"
+                      type={showPassword ? 'text' : 'password'}
+                      placeholder="Enter your password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      style={{ paddingRight: 40 }}
+                      required
+                    />
+                    <button
+                      type="button"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      style={{
+                        position: 'absolute',
+                        right: 10,
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        background: 'none',
+                        border: 'none',
+                        cursor: 'pointer',
+                        color: '#64748b',
+                        display: 'flex',
+                        padding: 2,
+                      }}
+                    >
+                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
                 </div>
 
                 <button type="submit" className="btn btn-primary" disabled={loading} style={{ marginTop: 4 }}>
@@ -265,14 +289,36 @@ export default function LoginView({ courses, onLoginSuccess, notify }) {
 
                   <div className="form-group">
                     <label>New Password (min 6 chars)</label>
-                    <input
-                      className="form-control"
-                      type="password"
-                      placeholder="Enter new password"
-                      value={newPassword}
-                      onChange={(e) => setNewPassword(e.target.value)}
-                      required
-                    />
+                    <div style={{ position: 'relative' }}>
+                      <input
+                        className="form-control"
+                        type={showNewPassword ? 'text' : 'password'}
+                        placeholder="Enter new password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        style={{ paddingRight: 40 }}
+                        required
+                      />
+                      <button
+                        type="button"
+                        aria-label={showNewPassword ? 'Hide password' : 'Show password'}
+                        onClick={() => setShowNewPassword((prev) => !prev)}
+                        style={{
+                          position: 'absolute',
+                          right: 10,
+                          top: '50%',
+                          transform: 'translateY(-50%)',
+                          background: 'none',
+                          border: 'none',
+                          cursor: 'pointer',
+                          color: '#64748b',
+                          display: 'flex',
+                          padding: 2,
+                        }}
+                      >
+                        {showNewPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                    </div>
                   </div>
 
                   <div style={{ display: 'flex', gap: 10 }}>
