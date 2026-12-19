@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PES Degree College Portal — Simple College Presentation</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --success: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 28px;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .slide-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      overflow-y: auto;
+    }
+    .slide {
+      display: none;
+      max-width: 1020px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 36px 42px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.25s ease;
+    }
+    .slide.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 { font-size: 36px; margin: 0 0 12px; color: var(--accent); }
+    h2 { font-size: 28px; margin: 0 0 16px; color: var(--accent); }
+    h3 { font-size: 18px; margin: 14px 0 8px; color: var(--accent2); }
+    p, li { font-size: 17px; line-height: 1.65; color: #e2e8f0; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 9px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; }
+    .box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .speaker-note {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: rgba(74, 222, 128, 0.1);
+      border-left: 4px solid var(--success);
+      border-radius: 8px;
+      font-size: 15px;
+      color: #dcfce7;
+    }
+    .deck-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      background: rgba(15, 23, 42, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="deck-header">
+    <div><strong>PES Degree College Portal</strong> — College Project Presentation</div>
+    <div id="slide-counter">Slide 1 / 8</div>
+  </div>
+
+  <div class="slide-container">
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <span class="tag">Slide 1 · Introduction</span>
+      <h1>PES Degree College Portal</h1>
+      <p>A fast, modern, all-in-one college website for <strong>Students, Teachers, Principal, and Admin</strong>.</p>
+      <div class="grid-2">
+        <div class="box">
+          <h3>What This Website Does</h3>
+          <ul>
+            <li>Students check <strong>Results, Attendance, Notes, and Fees</strong>.</li>
+            <li>Teachers upload <strong>Marks, Attendance, and Study Notes</strong>.</li>
+            <li>Principal monitors <strong>All Departments &amp; Staff</strong>.</li>
+            <li>Admin manages <strong>Courses, Subjects, Users, and Year-wise Fees</strong>.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>What We Improved</h3>
+          <ul>
+            <li>Replaced slow XAMPP/PHP with fast <strong>React + Node.js + MongoDB</strong>.</li>
+            <li><strong>Zero page reloads</strong> — every button works smoothly.</li>
+            <li>Supports <strong>2000+ students logging in together</strong> without crashing.</li>
+            <li>Live <strong>Email OTP</strong> from <code>pesdegreecollege2026@gmail.com</code>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <strong>How to explain:</strong> "Good morning teachers! Today I am presenting our PES Degree College Portal. It brings Students, Teachers, Principal, and Admin into one fast website."
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <span class="tag">Slide 2 · Why We Changed From PHP &amp; XAMPP</span>
+      <h2>Why We Upgraded From PHP/XAMPP</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3 style="color: #f87171;">Problems in Old PHP / XAMPP</h3>
+          <ul>
+            <li>Every time we clicked a button, the <strong>whole page reloaded</strong>.</li>
+            <li>PHP needed <strong>more repetitive code</strong> for HTML + database together.</li>
+            <li>XAMPP is only for local testing and slows down when many students log in at once.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3 style="color: var(--success);">Why Our New Tech is Better</h3>
+          <ul>
+            <li><strong>HTML &amp; CSS + React:</strong> Clean design and instant screen updates without reloading.</li>
+            <li><strong>Node.js + Express:</strong> Very fast backend with much less code.</li>
+            <li><strong>MongoDB:</strong> Modern cloud database, much faster and easier than XAMPP MySQL.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <strong>How to explain:</strong> "Earlier we used PHP and XAMPP, which reloaded the full page on every click and needed more code. Now we use React, Node.js, and MongoDB so the website runs smoothly and handles 2000+ students."
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <span class="tag">Slide 3 · Technologies Used (In Simple Words)</span>
+      <h2>What Each Technology Does</h2>
+      <ul>
+        <li><strong>HTML &amp; CSS:</strong> Builds the structure, colors, cards, and mobile-friendly layout of the website.</li>
+        <li><strong>React.js (Frontend):</strong> Makes buttons, tabs, and search work instantly without refreshing the page.</li>
+        <li><strong>Node.js &amp; Express.js (Backend):</strong> Receives requests from the website, checks passwords, and sends back data safely.</li>
+        <li><strong>MongoDB (Database):</strong> Stores students, teachers, courses, subjects, marks, fees, and uploaded file details.</li>
+        <li><strong>JWT (Login Token):</strong> Keeps 2000+ students logged in safely at the same time without slowing down the server.</li>
+        <li><strong>Nodemailer &amp; Multer:</strong> Nodemailer sends real OTP emails; Multer handles PDF/Image/DOC file uploads.</li>
+      </ul>
+      <div class="speaker-note">
+        <strong>How to explain:</strong> "Each tool has one clear job: HTML/CSS and React handle the screen, Node.js handles the logic, and MongoDB stores all college records."
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <span class="tag">Slide 4 · Admin Fee Ledger (Year-wise)</span>
+      <h2>1st Year, 2nd Year &amp; 3rd Year Fee Sections</h2>
+      <ul>
+        <li>In the <strong>Admin Portal</strong>, the Fees section is split into <strong>1st Year, 2nd Year, and 3rd Year</strong> tabs.</li>
+        <li>Admin can immediately see how much fee is <strong>Collected</strong> and how much is <strong>Pending</strong> for each year.</li>
+        <li>Whenever a payment is saved, the website automatically creates a <strong>Receipt Number</strong> and adds it to that year's <strong>Ledger History</strong>.</li>
+        <li>Students can also log in and see their own fee balance and payment receipts.</li>
+      </ul>
+      <div class="speaker-note">
+        <strong>How to explain:</strong> "For accounts management, we divided student fees and payment history into 1st Year, 2nd Year, and 3rd Year sections so the Admin can check any year in one click."
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <span class="tag">Slide 5 · Study Materials &amp; Notes</span>
+      <h2>Upload Notes &amp; Smart Student Filtering</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Teachers, Principal &amp; Admin</h3>
+          <ul>
+            <li>Can upload <strong>PDF, Images, DOC, PPT, Excel, or ZIP</strong> files.</li>
+            <li>Each file is tagged with <strong>Course, Semester, and Subject</strong>.</li>
+            <li>Teachers and Admin can view or download any file anytime.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Students (Automatic Filtering)</h3>
+          <ul>
+            <li>When a student logs in, they see <strong>only</strong> the notes for <strong>their Course, Semester, and Subjects</strong>.</li>
+            <li>Works just like the Results page — clean, organized, and easy to download with one click.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <strong>How to explain:</strong> "Teachers, Principal, and Admin can upload PDFs, images, or Word documents. When a student logs in, they automatically see only their own course, semester, and subject notes and can download them."
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <span class="tag">Slide 6 · Dynamic Courses &amp; Edit Subjects</span>
+      <h2>Add Courses &amp; Edit Subjects Everywhere</h2>
+      <ul>
+        <li>In <strong>Admin → Manage Courses</strong>, Admin can add a new course (like <code>BBA</code> or <code>MCA</code>) with its subjects.</li>
+        <li>Admin can also click <strong>Edit Subjects</strong> on any course to add or update subjects anytime.</li>
+        <li>Because all dropdowns load from the database, the new course and subjects appear <strong>everywhere on the website automatically</strong> (Login, Teachers, Students, Fees, Notes).</li>
+      </ul>
+      <div class="speaker-note">
+        <strong>How to explain:</strong> "In the old site, courses were fixed in code. Now Admin can add a new course or edit its subjects, and it updates across the entire website automatically."
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <span class="tag">Slide 7 · Security &amp; Forgot Password OTP</span>
+      <h2>College Email OTP &amp; 2000+ User Capacity</h2>
+      <ul>
+        <li><strong>Forgot Password:</strong> Students or teachers enter their username, and a 6-digit OTP is sent from our college email <strong><code>pesdegreecollege2026@gmail.com</code></strong> directly to their registered email.</li>
+        <li><strong>2000+ Concurrent Users:</strong> We use stateless JWT tokens, database connection pooling, and gzip compression so 2000+ students can log in at the same time without crashing.</li>
+      </ul>
+      <div class="speaker-note">
+        <strong>How to explain:</strong> "For security, passwords are encrypted and Forgot Password sends a real 6-digit OTP from pesdegreecollege2026@gmail.com. Also, JWT tokens allow 2000+ students to log in together smoothly."
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <span class="tag">Slide 8 · Live Hosting on Vercel</span>
+      <h2>Cloud Deployment (Easy College URL)</h2>
+      <ul>
+        <li>Old URL: <code>https://major-project-nine-liard.vercel.app/index.php</code> (hard to remember).</li>
+        <li>New URL: Deployed via <strong>GitHub + Vercel</strong> under a clean college name like <strong><code>https://pes-degree-college-portal.vercel.app</code></strong>.</li>
+        <li>Database hosted on <strong>MongoDB Atlas</strong> (free cloud database) so students and teachers can access it from anywhere on phone or laptop.</li>
+      </ul>
+      <div class="speaker-note">
+        <strong>How to explain:</strong> "Finally, instead of running only on localhost, we configured the project for GitHub and Vercel with a clean college URL so anyone can open it easily. Thank you!"
+      </div>
+    </section>
+  </div>
+
+  <div class="deck-footer">
+    <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
+    <div style="font-size: 13px; color: #94a3b8;">Press Left / Right Arrow Keys to Change Slides</div>
+    <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">Next →</button>
+  </div>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('slide-counter');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    function renderSlide() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      counter.textContent = `Slide ${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+    }
+
+    function changeSlide(delta) {
+      const next = current + delta;
+      if (next >= 0 && next < slides.length) {
+        current = next;
+        renderSlide();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    renderSlide();
+  </script>
+</body>
+</html>
