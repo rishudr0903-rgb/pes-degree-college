@@ -38,13 +38,14 @@ router.get('/', authenticateToken, async (req, res) => {
       // Fetch fresh student record so course, semester, and subjects are always accurate
       const student = await db.users.findById(req.user.id);
       const stuCourse = (student?.course || req.user.course || 'BCA').toUpperCase();
-      const stuSem = (semester && semester !== 'ALL' ? semester : student?.semester || 'I').toUpperCase();
+      const reqSem = String(semester || '').trim().toUpperCase();
+      const stuSem = (reqSem && reqSem !== 'ALL' ? reqSem : student?.semester || 'I').toUpperCase();
       const stuSubjects = Array.isArray(student?.subjects)
         ? student.subjects.map((s) => s.toUpperCase())
         : [];
 
       let materials = await db.studyMaterials.find({ course: stuCourse }, { createdAt: -1 });
-      if (semester !== 'ALL') {
+      if (reqSem !== 'ALL') {
         materials = materials.filter((m) => m.semester === stuSem);
       }
       if (subject && subject !== 'ALL') {

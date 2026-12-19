@@ -39,7 +39,7 @@ export default function MaterialsSection({ user, courses, notify }) {
     try {
       const params = new URLSearchParams();
       if (!isStudent && filterCourse !== 'ALL') params.set('course', filterCourse);
-      if (filterSem !== 'ALL') params.set('semester', filterSem);
+      if (isStudent || filterSem !== 'ALL') params.set('semester', filterSem);
       if (search.trim()) params.set('q', search.trim());
 
       const res = await apiFetch(`/materials?${params.toString()}`);
