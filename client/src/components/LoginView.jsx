@@ -94,7 +94,7 @@ export default function LoginView({ courses, onLoginSuccess, notify }) {
           PES Degree College Portal
         </h1>
         <p style={{ margin: '4px 0 0', color: '#475569', fontSize: 14 }}>
-          Fast, Unified SPA Portal · MongoDB &amp; Node.js Architecture
+          Empowering Education · Unified Student, Faculty &amp; Administration Portal
         </p>
       </div>
 
