@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Award, Trash2, Search } from 'lucide-react';
+import { Award, Trash2, Search, Pencil, X } from 'lucide-react';
 import { apiFetch } from '../api';
 
 const SEMESTERS = ['ALL', 'I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -12,7 +12,8 @@ export default function AcademicsSection({ user, courses, notify }) {
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Add form
+  // Add / Edit form state
+  const [editingId, setEditingId] = useState(null);
   const [studentUsername, setStudentUsername] = useState('');
   const [course, setCourse] = useState(user.role === 'teacher' ? user.course : (courses[0]?.code || 'BCA'));
   const [semester, setSemester] = useState('I');
@@ -44,31 +45,61 @@ export default function AcademicsSection({ user, courses, notify }) {
     loadRecords();
   }, [filterCourse, filterSem]);
 
+  function resetForm() {
+    setEditingId(null);
+    setStudentUsername('');
+    setCourse(user.role === 'teacher' ? user.course : (courses[0]?.code || 'BCA'));
+    setSemester('I');
+    setSubjectCode('');
+    setSubjectName('');
+    setSeMarks('');
+    setIaMarks('');
+    setClassesAttended('');
+    setTotalClasses('100');
+  }
+
+  function startEdit(rec) {
+    setEditingId(rec._id);
+    setStudentUsername(rec.studentUsername || '');
+    setCourse(rec.course || (user.role === 'teacher' ? user.course : 'BCA'));
+    setSemester(rec.semester || 'I');
+    setSubjectCode(rec.subjectCode || '');
+    setSubjectName(rec.subjectName || '');
+    setSeMarks(String(rec.seMarks ?? 0));
+    setIaMarks(String(rec.iaMarks ?? 0));
+    setClassesAttended(String(rec.classesAttended ?? 0));
+    setTotalClasses(String(rec.totalClasses ?? 100));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   async function handleSave(e) {
     e.preventDefault();
     setSaving(true);
     try {
-      const res = await apiFetch('/academics', {
-        method: 'POST',
-        body: JSON.stringify({
-          studentUsername,
-          course,
-          semester,
-          subjectCode,
-          subjectName,
-          seMarks: Number(seMarks),
-          iaMarks: Number(iaMarks),
-          classesAttended: Number(classesAttended),
-          totalClasses: Number(totalClasses),
-        }),
-      });
+      const payload = {
+        studentUsername,
+        course,
+        semester,
+        subjectCode,
+        subjectName,
+        seMarks: Number(seMarks),
+        iaMarks: Number(iaMarks),
+        classesAttended: Number(classesAttended),
+        totalClasses: Number(totalClasses),
+      };
+
+      const res = editingId
+        ? await apiFetch(`/academics/${editingId}`, {
+            method: 'PUT',
+            body: JSON.stringify(payload),
+          })
+        : await apiFetch('/academics', {
+            method: 'POST',
+            body: JSON.stringify(payload),
+          });
+
       notify(res.message, 'success');
-      setStudentUsername('');
-      setSubjectCode('');
-      setSubjectName('');
-      setSeMarks('');
-      setIaMarks('');
-      setClassesAttended('');
+      resetForm();
       await loadRecords();
     } catch (err) {
       notify(err.message, 'error');
@@ -82,6 +113,7 @@ export default function AcademicsSection({ user, courses, notify }) {
     try {
       const res = await apiFetch(`/academics/${id}`, { method: 'DELETE' });
       notify(res.message, 'success');
+      if (editingId === id) resetForm();
       await loadRecords();
     } catch (err) {
       notify(err.message, 'error');
@@ -92,7 +124,10 @@ export default function AcademicsSection({ user, courses, notify }) {
     <div>
       {canEdit && (
         <div className="card">
-          <h2 className="card-title"><Award size={19} /> Add Student Marks &amp; Attendance</h2>
+          <h2 className="card-title">
+            <Award size={19} />{' '}
+            {editingId ? `Edit Marks & Attendance (${studentUsername})` : 'Add Student Marks & Attendance'}
+          </h2>
           <form onSubmit={handleSave}>
             <div className="form-grid">
               <div className="form-group">
@@ -102,6 +137,7 @@ export default function AcademicsSection({ user, courses, notify }) {
                   placeholder="e.g. U21ME24S0015"
                   value={studentUsername}
                   onChange={(e) => setStudentUsername(e.target.value)}
+                  disabled={Boolean(editingId)}
                   required
                 />
               </div>
@@ -111,7 +147,7 @@ export default function AcademicsSection({ user, courses, notify }) {
                   className="form-control"
                   value={course}
                   onChange={(e) => setCourse(e.target.value)}
-                  disabled={user.role === 'teacher'}
+                  disabled={user.role === 'teacher' || Boolean(editingId)}
                 >
                   {courses.map((c) => (
                     <option key={c.code} value={c.code}>{c.code}</option>
@@ -192,9 +228,16 @@ export default function AcademicsSection({ user, courses, notify }) {
                 />
               </div>
             </div>
-            <button type="submit" className="btn btn-primary" disabled={saving} style={{ marginTop: 14 }}>
-              {saving ? 'Saving...' : 'Save Marks & Attendance'}
-            </button>
+            <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
+              <button type="submit" className="btn btn-primary" disabled={saving}>
+                {saving ? 'Saving...' : editingId ? 'Update Marks & Attendance' : 'Save Marks & Attendance'}
+              </button>
+              {editingId && (
+                <button type="button" className="btn btn-secondary" onClick={resetForm}>
+                  <X size={14} /> Cancel Edit
+                </button>
+              )}
+            </div>
           </form>
         </div>
       )}
@@ -255,7 +298,7 @@ export default function AcademicsSection({ user, courses, notify }) {
                 <th>SE + IA = Total</th>
                 <th>Grade / Status</th>
                 <th>Attendance</th>
-                {canEdit && <th>Action</th>}
+                {canEdit && <th>Actions</th>}
               </tr>
             </thead>
             <tbody>
@@ -277,9 +320,14 @@ export default function AcademicsSection({ user, courses, notify }) {
                     <td>{r.classesAttended}/{r.totalClasses} (<strong>{r.attendancePct}%</strong>)</td>
                     {canEdit && (
                       <td>
-                        <button type="button" className="btn btn-danger btn-sm" onClick={() => handleDelete(r._id)}>
-                          <Trash2 size={13} />
-                        </button>
+                        <div style={{ display: 'flex', gap: 6 }}>
+                          <button type="button" className="btn btn-secondary btn-sm" onClick={() => startEdit(r)}>
+                            <Pencil size={13} /> Edit
+                          </button>
+                          <button type="button" className="btn btn-danger btn-sm" onClick={() => handleDelete(r._id)}>
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
                       </td>
                     )}
                   </tr>
