@@ -1,6 +1,6 @@
 const nodemailer = require('nodemailer');
 
-const COLLEGE_EMAIL = process.env.COLLEGE_EMAIL || 'pesdegreecollege2026@gmail.com';
+const COLLEGE_EMAIL = (process.env.COLLEGE_EMAIL || 'pesdegreecollege2026@gmail.com').trim();
 
 async function sendOtpEmail({ toEmail, studentName, username, otp }) {
   const smtpPass = (process.env.SMTP_PASS || '').replace(/\s+/g, '').trim();

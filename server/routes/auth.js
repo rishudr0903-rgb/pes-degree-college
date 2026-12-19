@@ -147,8 +147,9 @@ router.post('/forgot-password/request-otp', async (req, res) => {
   } catch (err) {
     console.error('OTP request error:', err);
     if (err && (err.code === 'EAUTH' || String(err.message).includes('535'))) {
+      const passLen = (process.env.SMTP_PASS || '').replace(/\s+/g, '').trim().length;
       return res.status(500).json({
-        error: 'Gmail login rejected SMTP_PASS. Use a 16-character Gmail App Password (not your regular Gmail password).',
+        error: `Gmail rejected login for ${COLLEGE_EMAIL} (SMTP_PASS length=${passLen}). Update SMTP_PASS in Vercel Environment Variables to the 16-letter App Password and Redeploy.`,
       });
     }
     return res.status(500).json({
