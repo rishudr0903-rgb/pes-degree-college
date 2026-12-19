@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PES Degree College Portal — Simple College Presentation</title>
+  <title>PES Degree College Portal — Complete Code Presentation</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -30,7 +30,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 28px;
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 13px;
       color: var(--muted);
@@ -40,37 +40,55 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px;
+      padding: 24px;
       overflow-y: auto;
     }
     .slide {
       display: none;
-      max-width: 1020px;
+      max-width: 1080px;
       width: 100%;
       background: var(--card);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 18px;
-      padding: 36px 42px;
+      padding: 32px 38px;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
-      animation: fadeIn 0.25s ease;
+      animation: fadeIn 0.22s ease;
     }
     .slide.active { display: block; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    h1 { font-size: 36px; margin: 0 0 12px; color: var(--accent); }
-    h2 { font-size: 28px; margin: 0 0 16px; color: var(--accent); }
-    h3 { font-size: 18px; margin: 14px 0 8px; color: var(--accent2); }
-    p, li { font-size: 17px; line-height: 1.65; color: #e2e8f0; }
-    ul { padding-left: 22px; }
-    li { margin-bottom: 9px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; }
+    h1 { font-size: 34px; margin: 0 0 10px; color: var(--accent); }
+    h2 { font-size: 26px; margin: 0 0 14px; color: var(--accent); }
+    h3 { font-size: 17px; margin: 12px 0 8px; color: var(--accent2); }
+    p, li { font-size: 15.5px; line-height: 1.6; color: #e2e8f0; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 7px; }
+    code {
+      background: rgba(15, 23, 42, 0.85);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #7dd3fc;
+      font-size: 13.5px;
+    }
+    pre {
+      background: #020617;
+      color: #e2e8f0;
+      padding: 13px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.48;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      margin: 10px 0;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 12px; }
     .box {
       background: rgba(15, 23, 42, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
     }
     .tag {
       display: inline-block;
@@ -81,15 +99,15 @@
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .speaker-note {
-      margin-top: 20px;
-      padding: 14px 18px;
+      margin-top: 16px;
+      padding: 12px 16px;
       background: rgba(74, 222, 128, 0.1);
       border-left: 4px solid var(--success);
       border-radius: 8px;
-      font-size: 15px;
+      font-size: 14.5px;
       color: #dcfce7;
     }
     .deck-footer {
@@ -116,171 +134,385 @@
 </head>
 <body>
   <div class="deck-header">
-    <div><strong>PES Degree College Portal</strong> — College Project Presentation</div>
-    <div id="slide-counter">Slide 1 / 8</div>
+    <div><strong>PES Degree College Portal</strong> — Complete Code Walkthrough</div>
+    <div id="slide-counter">Slide 1 / 12</div>
   </div>
 
   <div class="slide-container">
     <!-- Slide 1 -->
     <section class="slide active">
-      <span class="tag">Slide 1 · Introduction</span>
+      <span class="tag">Slide 1 · Project Introduction</span>
       <h1>PES Degree College Portal</h1>
-      <p>A fast, modern, all-in-one college website for <strong>Students, Teachers, Principal, and Admin</strong>.</p>
+      <p>A full-stack web application built with <strong>React.js, Node.js, Express.js, and MongoDB</strong> for managing Students, Teachers, Principal, and Admin in one place.</p>
       <div class="grid-2">
         <div class="box">
-          <h3>What This Website Does</h3>
+          <h3>4 User Portals</h3>
           <ul>
-            <li>Students check <strong>Results, Attendance, Notes, and Fees</strong>.</li>
-            <li>Teachers upload <strong>Marks, Attendance, and Study Notes</strong>.</li>
-            <li>Principal monitors <strong>All Departments &amp; Staff</strong>.</li>
-            <li>Admin manages <strong>Courses, Subjects, Users, and Year-wise Fees</strong>.</li>
+            <li><strong>Student:</strong> View Results, Attendance, Course-filtered Notes, and Fee Receipts.</li>
+            <li><strong>Teacher:</strong> Enter Marks &amp; Attendance, Upload Notes, View Course Students.</li>
+            <li><strong>Principal:</strong> View all Departments, Manage Teachers &amp; Students, Upload Notes, Fee Overview.</li>
+            <li><strong>Admin:</strong> Year-wise Fee Ledger, Add Courses &amp; Edit Subjects, Manage All Users.</li>
           </ul>
         </div>
         <div class="box">
-          <h3>What We Improved</h3>
+          <h3>Tech Stack Used</h3>
           <ul>
-            <li>Replaced slow XAMPP/PHP with fast <strong>React + Node.js + MongoDB</strong>.</li>
-            <li><strong>Zero page reloads</strong> — every button works smoothly.</li>
-            <li>Supports <strong>2000+ students logging in together</strong> without crashing.</li>
-            <li>Live <strong>Email OTP</strong> from <code>pesdegreecollege2026@gmail.com</code>.</li>
+            <li><strong>Frontend:</strong> React 18 + Vite + CSS (<code>client/</code>)</li>
+            <li><strong>Backend API:</strong> Node.js + Express.js (<code>server/</code>)</li>
+            <li><strong>Database:</strong> MongoDB Atlas + Mongoose (<code>server/models/</code>)</li>
+            <li><strong>Email &amp; Files:</strong> Nodemailer (Gmail OTP) + Multer (File Uploads)</li>
+            <li><strong>Hosting:</strong> GitHub + Vercel Serverless (<code>api/index.js</code>)</li>
           </ul>
         </div>
       </div>
       <div class="speaker-note">
-        <strong>How to explain:</strong> "Good morning teachers! Today I am presenting our PES Degree College Portal. It brings Students, Teachers, Principal, and Admin into one fast website."
+        <strong>What to say:</strong> "Good morning! Today I will explain our PES Degree College Portal code step by step. It is a full-stack MERN application with four portals: Student, Teacher, Principal, and Admin."
       </div>
     </section>
 
     <!-- Slide 2 -->
     <section class="slide">
-      <span class="tag">Slide 2 · Why We Changed From PHP &amp; XAMPP</span>
-      <h2>Why We Upgraded From PHP/XAMPP</h2>
+      <span class="tag">Slide 2 · Folder Structure</span>
+      <h2>How Our Project Files Are Organized</h2>
       <div class="grid-2">
         <div class="box">
-          <h3 style="color: #f87171;">Problems in Old PHP / XAMPP</h3>
-          <ul>
-            <li>Every time we clicked a button, the <strong>whole page reloaded</strong>.</li>
-            <li>PHP needed <strong>more repetitive code</strong> for HTML + database together.</li>
-            <li>XAMPP is only for local testing and slows down when many students log in at once.</li>
-          </ul>
+          <h3>Backend (<code>server/</code>)</h3>
+          <pre>
+server/
+├── index.js            # Main Express server
+├── db/
+│   ├── store.js        # MongoDB connection + queries
+│   └── seedData.js     # Initial courses &amp; accounts
+├── models/schemas.js   # 7 MongoDB data tables
+├── middleware/auth.js  # JWT token &amp; role check
+├── utils/mailer.js     # College Gmail OTP sender
+└── routes/             # API endpoints
+    ├── auth.js         # Login + Forgot Password OTP
+    ├── courses.js      # Add/Edit/Delete courses
+    ├── fees.js         # Year-wise fees &amp; receipts
+    ├── materials.js    # Upload &amp; download notes
+    ├── academics.js    # Marks &amp; attendance
+    └── users.js        # Student/Teacher accounts
+          </pre>
         </div>
         <div class="box">
-          <h3 style="color: var(--success);">Why Our New Tech is Better</h3>
-          <ul>
-            <li><strong>HTML &amp; CSS + React:</strong> Clean design and instant screen updates without reloading.</li>
-            <li><strong>Node.js + Express:</strong> Very fast backend with much less code.</li>
-            <li><strong>MongoDB:</strong> Modern cloud database, much faster and easier than XAMPP MySQL.</li>
-          </ul>
+          <h3>Frontend (<code>client/</code>) &amp; Cloud (<code>api/</code>)</h3>
+          <pre>
+client/
+├── index.html          # Main HTML page
+├── vite.config.js      # Dev proxy to backend
+└── src/
+    ├── main.jsx        # Starts React app
+    ├── App.jsx         # Navigation &amp; role tabs
+    ├── api.js          # Fetch helper + JWT header
+    ├── index.css       # Full portal styling
+    └── components/
+        ├── LoginView.jsx
+        ├── FeesSection.jsx
+        ├── MaterialsSection.jsx
+        ├── CoursesSection.jsx
+        ├── AcademicsSection.jsx
+        └── UsersSection.jsx
+api/index.js            # Vercel cloud entry
+vercel.json             # Build &amp; URL routing
+          </pre>
         </div>
       </div>
       <div class="speaker-note">
-        <strong>How to explain:</strong> "Earlier we used PHP and XAMPP, which reloaded the full page on every click and needed more code. Now we use React, Node.js, and MongoDB so the website runs smoothly and handles 2000+ students."
+        <strong>What to say:</strong> "Our code is cleanly divided into two main folders: <code>client/</code> for the React user interface and <code>server/</code> for the Node.js backend APIs and database."
       </div>
     </section>
 
     <!-- Slide 3 -->
     <section class="slide">
-      <span class="tag">Slide 3 · Technologies Used (In Simple Words)</span>
-      <h2>What Each Technology Does</h2>
-      <ul>
-        <li><strong>HTML &amp; CSS:</strong> Builds the structure, colors, cards, and mobile-friendly layout of the website.</li>
-        <li><strong>React.js (Frontend):</strong> Makes buttons, tabs, and search work instantly without refreshing the page.</li>
-        <li><strong>Node.js &amp; Express.js (Backend):</strong> Receives requests from the website, checks passwords, and sends back data safely.</li>
-        <li><strong>MongoDB (Database):</strong> Stores students, teachers, courses, subjects, marks, fees, and uploaded file details.</li>
-        <li><strong>JWT (Login Token):</strong> Keeps 2000+ students logged in safely at the same time without slowing down the server.</li>
-        <li><strong>Nodemailer &amp; Multer:</strong> Nodemailer sends real OTP emails; Multer handles PDF/Image/DOC file uploads.</li>
-      </ul>
+      <span class="tag">Slide 3 · Backend Server (server/index.js)</span>
+      <h2>Express Server, Security &amp; 2000+ User Capacity</h2>
+      <p><code>server/index.js</code> is the heart of the backend. Every request passes through security and speed middleware before reaching the routes.</p>
+      <pre>
+// server/index.js
+app.use(helmet({ crossOriginResourcePolicy: false, contentSecurityPolicy: false }));
+app.use(compression()); // Compresses API responses (gzip) for fast loading
+app.use(express.json({ limit: '2mb' }));
+
+// Supports 2000+ students sharing campus Wi-Fi IP without blocking
+const apiLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 5000 });
+app.use('/api', apiLimiter);
+
+// Connect API routes
+app.use('/api/auth', authRoutes);
+app.use('/api/courses', courseRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/academics', academicRoutes);
+app.use('/api/fees', feeRoutes);
+app.use('/api/materials', materialRoutes);
+      </pre>
       <div class="speaker-note">
-        <strong>How to explain:</strong> "Each tool has one clear job: HTML/CSS and React handle the screen, Node.js handles the logic, and MongoDB stores all college records."
+        <strong>What to say:</strong> "In <code>server/index.js</code>, we use Helmet for security headers, Compression to make responses smaller and faster, and a high-capacity rate limiter so 2000+ students on college Wi-Fi can log in smoothly."
       </div>
     </section>
 
     <!-- Slide 4 -->
     <section class="slide">
-      <span class="tag">Slide 4 · Admin Fee Ledger (Year-wise)</span>
-      <h2>1st Year, 2nd Year &amp; 3rd Year Fee Sections</h2>
-      <ul>
-        <li>In the <strong>Admin Portal</strong>, the Fees section is split into <strong>1st Year, 2nd Year, and 3rd Year</strong> tabs.</li>
-        <li>Admin can immediately see how much fee is <strong>Collected</strong> and how much is <strong>Pending</strong> for each year.</li>
-        <li>Whenever a payment is saved, the website automatically creates a <strong>Receipt Number</strong> and adds it to that year's <strong>Ledger History</strong>.</li>
-        <li>Students can also log in and see their own fee balance and payment receipts.</li>
-      </ul>
+      <span class="tag">Slide 4 · Database Design (schemas.js &amp; store.js)</span>
+      <h2>MongoDB Schemas &amp; Connection Pooling</h2>
+      <p>In <code>server/models/schemas.js</code>, we defined <strong>7 MongoDB collections</strong> with indexes on <code>username</code>, <code>course</code>, <code>semester</code>, and <code>year</code> so searches stay instant.</p>
+      <div class="grid-2">
+        <div class="box">
+          <h3>7 Database Collections</h3>
+          <ul>
+            <li><strong>User:</strong> Login details, role, course, year, semester, subjects, email.</li>
+            <li><strong>Course:</strong> Course code (<code>BCA</code>, <code>BCOM</code>), name, default fee, subjects list.</li>
+            <li><strong>AcademicRecord:</strong> SE/IA marks, total, grade, attendance %.</li>
+            <li><strong>FeeRecord &amp; FeePayment:</strong> Year-wise fees &amp; receipt ledger.</li>
+            <li><strong>StudyMaterial:</strong> Uploaded file metadata &amp; subject tags.</li>
+            <li><strong>OtpToken:</strong> Hashed 6-digit OTP with 10-minute auto-expiry.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Connection Pooling (<code>store.js</code>)</h3>
+          <pre>
+await mongoose.connect(uri, {
+  maxPoolSize: 100, // 100 parallel DB links
+  minPoolSize: 10,
+  serverSelectionTimeoutMS: 5000
+});
+          </pre>
+          <p>Connection pooling reuses open database connections instead of opening a new one for each student, preventing crashes during peak login hours.</p>
+        </div>
+      </div>
       <div class="speaker-note">
-        <strong>How to explain:</strong> "For accounts management, we divided student fees and payment history into 1st Year, 2nd Year, and 3rd Year sections so the Admin can check any year in one click."
+        <strong>What to say:</strong> "We created 7 indexed Mongoose schemas in <code>schemas.js</code>. In <code>store.js</code>, we enabled a MongoDB connection pool of 100 connections so the database never bottlenecks when thousands of students log in."
       </div>
     </section>
 
     <!-- Slide 5 -->
     <section class="slide">
-      <span class="tag">Slide 5 · Study Materials &amp; Notes</span>
-      <h2>Upload Notes &amp; Smart Student Filtering</h2>
-      <div class="grid-2">
-        <div class="box">
-          <h3>Teachers, Principal &amp; Admin</h3>
-          <ul>
-            <li>Can upload <strong>PDF, Images, DOC, PPT, Excel, or ZIP</strong> files.</li>
-            <li>Each file is tagged with <strong>Course, Semester, and Subject</strong>.</li>
-            <li>Teachers and Admin can view or download any file anytime.</li>
-          </ul>
-        </div>
-        <div class="box">
-          <h3>Students (Automatic Filtering)</h3>
-          <ul>
-            <li>When a student logs in, they see <strong>only</strong> the notes for <strong>their Course, Semester, and Subjects</strong>.</li>
-            <li>Works just like the Results page — clean, organized, and easy to download with one click.</li>
-          </ul>
-        </div>
-      </div>
+      <span class="tag">Slide 5 · Authentication &amp; Security (auth.js)</span>
+      <h2>Stateless JWT Login &amp; Role-Based Access</h2>
+      <p>Instead of heavy server sessions, we use <strong>JSON Web Tokens (JWT)</strong> and <strong>bcrypt password hashing</strong>.</p>
+      <pre>
+// 1. Login checks username, bcrypt password, and role (server/routes/auth.js)
+if (!userRow || !bcrypt.compareSync(String(password), userRow.passwordHash)) {
+  return res.status(401).json({ error: 'Invalid username or password.' });
+}
+const token = signToken(userRow); // Signed 12-hour JWT token
+
+// 2. Middleware protects every private route (server/middleware/auth.js)
+function requireRole(...allowedRoles) {
+  return (req, res, next) => {
+    if (!req.user || !allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({ error: 'Access denied for your role.' });
+    }
+    return next();
+  };
+}
+      </pre>
       <div class="speaker-note">
-        <strong>How to explain:</strong> "Teachers, Principal, and Admin can upload PDFs, images, or Word documents. When a student logs in, they automatically see only their own course, semester, and subject notes and can download them."
+        <strong>What to say:</strong> "Passwords are encrypted with bcrypt. When someone logs in, the server gives them a signed JWT token. Every API checks this token and the user's role—so a student can never access Admin pages."
       </div>
     </section>
 
     <!-- Slide 6 -->
     <section class="slide">
-      <span class="tag">Slide 6 · Dynamic Courses &amp; Edit Subjects</span>
-      <h2>Add Courses &amp; Edit Subjects Everywhere</h2>
+      <span class="tag">Slide 6 · Forgot Password Email OTP (mailer.js)</span>
+      <h2>Real-Time College Email OTP System</h2>
+      <p>Students and teachers can reset their password anytime using a 6-digit OTP sent from <strong><code>pesdegreecollege2026@gmail.com</code></strong>.</p>
+      <pre>
+// Step 1: Generate cryptographic 6-digit OTP &amp; hash it (server/routes/auth.js)
+const otp = String(crypto.randomInt(100000, 999999));
+const otpHash = bcrypt.hashSync(otp, 10);
+await db.otpTokens.create({ username, email: registeredEmail, otpHash, expiresAt });
+
+// Step 2: Send real email via Gmail SSL SMTP (server/utils/mailer.js)
+const transporter = nodemailer.createTransport({
+  host: 'smtp.gmail.com', port: 465, secure: true,
+  auth: { user: 'pesdegreecollege2026@gmail.com', pass: process.env.SMTP_PASS }
+});
+      </pre>
       <ul>
-        <li>In <strong>Admin → Manage Courses</strong>, Admin can add a new course (like <code>BBA</code> or <code>MCA</code>) with its subjects.</li>
-        <li>Admin can also click <strong>Edit Subjects</strong> on any course to add or update subjects anytime.</li>
-        <li>Because all dropdowns load from the database, the new course and subjects appear <strong>everywhere on the website automatically</strong> (Login, Teachers, Students, Fees, Notes).</li>
+        <li>OTP is valid for <strong>10 minutes</strong> and stored as a bcrypt hash (never plain text).</li>
+        <li>Once verified in <code>/api/auth/forgot-password/reset</code>, the password updates and the OTP is marked used.</li>
       </ul>
       <div class="speaker-note">
-        <strong>How to explain:</strong> "In the old site, courses were fixed in code. Now Admin can add a new course or edit its subjects, and it updates across the entire website automatically."
+        <strong>What to say:</strong> "When a user clicks Forgot Password, <code>crypto.randomInt</code> creates a 6-digit OTP, hashes it in the database for 10 minutes, and Nodemailer emails it directly from our college Gmail to their registered email."
       </div>
     </section>
 
     <!-- Slide 7 -->
     <section class="slide">
-      <span class="tag">Slide 7 · Security &amp; Forgot Password OTP</span>
-      <h2>College Email OTP &amp; 2000+ User Capacity</h2>
+      <span class="tag">Slide 7 · Dynamic Courses &amp; Subjects (courses.js)</span>
+      <h2>Add Courses &amp; Edit Subjects Everywhere</h2>
+      <p>In <code>server/routes/courses.js</code> and <code>CoursesSection.jsx</code>, Admin can create new courses or click <strong>Edit Subjects</strong> on existing courses.</p>
+      <pre>
+// POST /api/courses (Add new course) &amp; PUT /api/courses/:id (Edit subjects)
+const course = await db.courses.create({
+  code: cleanCode,        // e.g. BBA, MCA
+  name: cleanName,        // e.g. Bachelor of Business Administration
+  durationYears: 3,
+  defaultFee: 55000,
+  subjects: ['MANAGEMENT', 'MARKETING', 'FINANCE']
+});
+      </pre>
       <ul>
-        <li><strong>Forgot Password:</strong> Students or teachers enter their username, and a 6-digit OTP is sent from our college email <strong><code>pesdegreecollege2026@gmail.com</code></strong> directly to their registered email.</li>
-        <li><strong>2000+ Concurrent Users:</strong> We use stateless JWT tokens, database connection pooling, and gzip compression so 2000+ students can log in at the same time without crashing.</li>
+        <li>When <code>App.jsx</code> loads, it calls <code>GET /api/courses</code> and passes the live course list to Login, Users, Marks, Fees, and Notes.</li>
+        <li>Adding a course or editing subjects updates the entire website immediately without touching code.</li>
       </ul>
       <div class="speaker-note">
-        <strong>How to explain:</strong> "For security, passwords are encrypted and Forgot Password sends a real 6-digit OTP from pesdegreecollege2026@gmail.com. Also, JWT tokens allow 2000+ students to log in together smoothly."
+        <strong>What to say:</strong> "All course dropdowns on the website read from our Courses collection in MongoDB. So when Admin adds a course or edits its subjects, it updates everywhere across the portal."
       </div>
     </section>
 
     <!-- Slide 8 -->
     <section class="slide">
-      <span class="tag">Slide 8 · Live Hosting on Vercel</span>
-      <h2>Cloud Deployment (Easy College URL)</h2>
+      <span class="tag">Slide 8 · Year-Wise Fee Ledger (fees.js)</span>
+      <h2>1st Year, 2nd Year &amp; 3rd Year Payment &amp; Ledger</h2>
+      <p>In <code>server/routes/fees.js</code> and <code>FeesSection.jsx</code>, Admin can filter student fees and receipt ledgers by <strong>1st Year</strong>, <strong>2nd Year</strong>, and <strong>3rd Year</strong>.</p>
+      <pre>
+// Year-wise summary calculation (server/routes/fees.js)
+for (const yr of ['1st Year', '2nd Year', '3rd Year']) {
+  const yrRecs = allRecords.filter((r) =&gt; (r.year || '1st Year') === yr);
+  const totalFee = yrRecs.reduce((acc, r) =&gt; acc + Number(r.totalFee || 0), 0);
+  const paidFee = yrRecs.reduce((acc, r) =&gt; acc + Number(r.paidFee || 0), 0);
+  yearSummary[yr] = { studentCount: yrRecs.length, totalFee, paidFee, pendingFee: totalFee - paidFee };
+}
+      </pre>
       <ul>
-        <li>Old URL: <code>https://major-project-nine-liard.vercel.app/index.php</code> (hard to remember).</li>
-        <li>New URL: Deployed via <strong>GitHub + Vercel</strong> under a clean college name like <strong><code>https://pes-degree-college-portal.vercel.app</code></strong>.</li>
-        <li>Database hosted on <strong>MongoDB Atlas</strong> (free cloud database) so students and teachers can access it from anywhere on phone or laptop.</li>
+        <li>Saving a payment automatically generates a unique receipt (<code>RCPT-YYYYMMDD-USN</code>) and logs the change in <code>FeePayment</code>.</li>
+        <li>Students can log in to view their own balance and download/check their payment receipts.</li>
       </ul>
       <div class="speaker-note">
-        <strong>How to explain:</strong> "Finally, instead of running only on localhost, we configured the project for GitHub and Vercel with a clean college URL so anyone can open it easily. Thank you!"
+        <strong>What to say:</strong> "In the Admin Fees portal, we built separate tabs for 1st Year, 2nd Year, and 3rd Year. It automatically calculates total collected and pending fees for each year and saves a receipt ledger."
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide">
+      <span class="tag">Slide 9 · Study Materials (materials.js)</span>
+      <h2>Upload Notes &amp; Smart Student Filtering</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Upload (Teacher / Principal / Admin)</h3>
+          <pre>
+// Multer saves PDF, IMG, DOC, PPT, ZIP (max 25MB)
+const upload = multer({
+  storage,
+  limits: { fileSize: 25 * 1024 * 1024 }
+});
+router.post('/', requireRole('teacher', 'principal', 'admin'), upload.single('file'), ...);
+          </pre>
+        </div>
+        <div class="box">
+          <h3>Auto-Filter for Students</h3>
+          <pre>
+// GET /api/materials (for student role)
+let materials = await db.studyMaterials.find({ course: stuCourse });
+materials = materials.filter((m) =&gt; m.semester === stuSem);
+if (stuSubjects.length &gt; 0) {
+  materials = materials.filter((m) =&gt; stuSubjects.includes(m.subject.toUpperCase()));
+}
+          </pre>
+        </div>
+      </div>
+      <p>Both students and teachers can download files via <code>GET /api/materials/:id/download</code> or preview PDFs/Images directly in the browser.</p>
+      <div class="speaker-note">
+        <strong>What to say:</strong> "Teachers, Principal, and Admin can upload PDFs, images, or documents up to 25 MB. When a student logs in, the backend automatically filters files by their course, semester, and subjects."
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide">
+      <span class="tag">Slide 10 · Academics &amp; Users (academics.js &amp; users.js)</span>
+      <h2>Marks, Grade Calculation &amp; User Directory</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Automatic Grade &amp; Attendance %</h3>
+          <pre>
+// server/routes/academics.js
+const total = Number(seMarks) + Number(iaMarks);
+const attPct = held &gt; 0 ? Number(((attended / held) * 100).toFixed(2)) : 0;
+// Grades: >=90 O, >=80 A+, >=70 A, >=60 B+, >=50 B, >=40 C, else F
+          </pre>
+          <p>Students see only their own marks &amp; attendance; teachers see only their department; Principal &amp; Admin see all departments.</p>
+        </div>
+        <div class="box">
+          <h3>Role-Scoped User Creation</h3>
+          <ul>
+            <li><strong>Admin:</strong> Can create Students, Teachers, and Principal accounts.</li>
+            <li><strong>Principal:</strong> Can create Students and Teachers.</li>
+            <li><strong>Teacher:</strong> Can create Students only in their own course.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <strong>What to say:</strong> "In <code>academics.js</code>, when a teacher enters SE and IA marks and attendance counts, the server automatically computes the total, percentage, grade, and Pass/Fail status."
+      </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide">
+      <span class="tag">Slide 11 · React Frontend (client/src/)</span>
+      <h2>Smooth Single-Page UI (Zero Page Reloads)</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Central API Helper (<code>client/src/api.js</code>)</h3>
+          <pre>
+export async function apiFetch(path, options = {}) {
+  const token = getToken();
+  const headers = { ...(options.headers || {}) };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+  const res = await fetch(`/api${path}`, { ...options, headers });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error);
+  return data;
+}
+          </pre>
+        </div>
+        <div class="box">
+          <h3>Key UI Features</h3>
+          <ul>
+            <li><strong>App.jsx:</strong> Renders role-specific navigation tabs without reloading the browser.</li>
+            <li><strong>LoginView.jsx:</strong> Role selector, Course dropdown, <strong>Show/Hide Password Eye Icon</strong>, and 2-step Email OTP reset.</li>
+            <li><strong>Toast Notifications:</strong> Instant green/red feedback popups on every action.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <strong>What to say:</strong> "Our React frontend uses a shared <code>apiFetch()</code> helper that automatically attaches the user's JWT token. Switching tabs or saving forms updates the screen smoothly with zero page reloads."
+      </div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide">
+      <span class="tag">Slide 12 · Cloud Hosting (GitHub + Vercel)</span>
+      <h2>How the Live Website Runs on Vercel</h2>
+      <pre>
+// api/index.js — Exports our Express app as a Vercel Serverless Function
+const app = require('../server/index');
+module.exports = app;
+
+// vercel.json — Builds React frontend &amp; routes /api/* to Node.js backend
+{
+  "buildCommand": "cd client &amp;&amp; npm install &amp;&amp; npm run build",
+  "outputDirectory": "client/dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
+      </pre>
+      <ul>
+        <li><strong>Frontend:</strong> Built into static HTML/CSS/JS in <code>client/dist</code> and served globally via Vercel CDN.</li>
+        <li><strong>Backend &amp; DB:</strong> Runs on Vercel Serverless connected to <strong>MongoDB Atlas</strong> and <strong>Gmail SMTP</strong> using Environment Variables.</li>
+      </ul>
+      <div class="speaker-note">
+        <strong>What to say:</strong> "Finally, <code>vercel.json</code> builds our React frontend and routes all <code>/api</code> requests to <code>api/index.js</code>, connecting to MongoDB Atlas in the cloud. Thank you—I am ready for questions or a live demo!"
       </div>
     </section>
   </div>
 
   <div class="deck-footer">
     <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
-    <div style="font-size: 13px; color: #94a3b8;">Press Left / Right Arrow Keys to Change Slides</div>
+    <div style="font-size: 13px; color: #94a3b8;">Use Left / Right Arrow Keys to Navigate</div>
     <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">Next →</button>
   </div>
 
