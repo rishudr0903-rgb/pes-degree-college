@@ -146,7 +146,14 @@ router.post('/forgot-password/request-otp', async (req, res) => {
     });
   } catch (err) {
     console.error('OTP request error:', err);
-    return res.status(500).json({ error: 'Failed to send OTP email. Check SMTP settings.' });
+    if (err && (err.code === 'EAUTH' || String(err.message).includes('535'))) {
+      return res.status(500).json({
+        error: 'Gmail login rejected SMTP_PASS. Use a 16-character Gmail App Password (not your regular Gmail password).',
+      });
+    }
+    return res.status(500).json({
+      error: `Failed to send OTP email: ${err?.message || 'Check SMTP settings.'}`,
+    });
   }
 });
 
