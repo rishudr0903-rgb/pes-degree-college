@@ -66,8 +66,8 @@ router.get('/', authenticateToken, async (req, res) => {
   }
 });
 
-// POST /api/fees (Admin only: record or update fee + create ledger receipt)
-router.post('/', authenticateToken, requireRole('admin'), async (req, res) => {
+// POST /api/fees (Admin or Principal: record or update fee + create ledger receipt)
+router.post('/', authenticateToken, requireRole('admin', 'principal'), async (req, res) => {
   try {
     const { studentUsername, totalFee, paidFee, year, paymentMode, remarks } = req.body || {};
     const cleanUsn = String(studentUsername || '').trim().toUpperCase();

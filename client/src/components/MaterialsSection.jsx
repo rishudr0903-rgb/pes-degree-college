@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Upload, Download, Eye, Trash2, FileText, FolderOpen } from 'lucide-react';
+import { Upload, Download, Eye, Trash2, FileText, FolderOpen, Pencil, X } from 'lucide-react';
 import { apiFetch, getMaterialDownloadUrl } from '../api';
 
 const SEMESTERS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -24,7 +24,8 @@ export default function MaterialsSection({ user, courses, notify }) {
   const [filterSem, setFilterSem] = useState(isStudent ? (user.semester || 'I') : 'ALL');
   const [search, setSearch] = useState('');
 
-  // Upload Form
+  // Upload / Edit Form
+  const [editingId, setEditingId] = useState(null);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [course, setCourse] = useState(user.role === 'teacher' ? user.course : (courses[0]?.code || 'BCA'));
@@ -55,30 +56,54 @@ export default function MaterialsSection({ user, courses, notify }) {
     loadMaterials();
   }, [filterCourse, filterSem]);
 
+  function resetForm() {
+    setEditingId(null);
+    setTitle('');
+    setDescription('');
+    setCourse(user.role === 'teacher' ? user.course : (courses[0]?.code || 'BCA'));
+    setSemester('I');
+    setSubject('');
+    setFile(null);
+    const inputEl = document.getElementById('material-file-input');
+    if (inputEl) inputEl.value = '';
+  }
+
+  function startEdit(m) {
+    setEditingId(m._id);
+    setTitle(m.title || '');
+    setDescription(m.description || '');
+    setCourse(m.course || (user.role === 'teacher' ? user.course : 'BCA'));
+    setSemester(m.semester || 'I');
+    setSubject(m.subject || '');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   async function handleUpload(e) {
     e.preventDefault();
-    if (!file) {
+    if (!editingId && !file) {
       notify('Please choose a file (PDF, Image, DOC, PPT, etc.)', 'error');
       return;
     }
     setUploading(true);
     try {
-      const fd = new FormData();
-      fd.append('title', title);
-      fd.append('description', description);
-      fd.append('course', course);
-      fd.append('semester', semester);
-      fd.append('subject', subject);
-      fd.append('file', file);
-
-      const res = await apiFetch('/materials', { method: 'POST', body: fd });
+      let res;
+      if (editingId) {
+        res = await apiFetch(`/materials/${editingId}`, {
+          method: 'PUT',
+          body: JSON.stringify({ title, description, course, semester, subject }),
+        });
+      } else {
+        const fd = new FormData();
+        fd.append('title', title);
+        fd.append('description', description);
+        fd.append('course', course);
+        fd.append('semester', semester);
+        fd.append('subject', subject);
+        fd.append('file', file);
+        res = await apiFetch('/materials', { method: 'POST', body: fd });
+      }
       notify(res.message, 'success');
-      setTitle('');
-      setDescription('');
-      setSubject('');
-      setFile(null);
-      const inputEl = document.getElementById('material-file-input');
-      if (inputEl) inputEl.value = '';
+      resetForm();
       await loadMaterials();
     } catch (err) {
       notify(err.message, 'error');
@@ -116,7 +141,8 @@ export default function MaterialsSection({ user, courses, notify }) {
       {canUpload && (
         <div className="card">
           <h2 className="card-title">
-            <Upload size={19} /> Upload Study Material (PDF, Image, DOC, PPT, XLS, ZIP)
+            <Upload size={19} />{' '}
+            {editingId ? `Edit Study Material: ${title}` : 'Upload Study Material (PDF, Image, DOC, PPT, XLS, ZIP)'}
           </h2>
           <form onSubmit={handleUpload}>
             <div className="form-grid">
@@ -161,17 +187,19 @@ export default function MaterialsSection({ user, courses, notify }) {
                   required
                 />
               </div>
-              <div className="form-group">
-                <label>Select File (All formats, max 25MB) *</label>
-                <input
-                  id="material-file-input"
-                  className="form-control"
-                  type="file"
-                  accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.zip,.png,.jpg,.jpeg,.webp,.gif"
-                  onChange={(e) => setFile(e.target.files?.[0] || null)}
-                  required
-                />
-              </div>
+              {!editingId && (
+                <div className="form-group">
+                  <label>Select File (All formats, max 25MB) *</label>
+                  <input
+                    id="material-file-input"
+                    className="form-control"
+                    type="file"
+                    accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.zip,.png,.jpg,.jpeg,.webp,.gif"
+                    onChange={(e) => setFile(e.target.files?.[0] || null)}
+                    required
+                  />
+                </div>
+              )}
               <div className="form-group">
                 <label>Description (Optional)</label>
                 <input
@@ -182,9 +210,16 @@ export default function MaterialsSection({ user, courses, notify }) {
                 />
               </div>
             </div>
-            <button type="submit" className="btn btn-primary" disabled={uploading} style={{ marginTop: 14 }}>
-              <Upload size={15} /> {uploading ? 'Uploading...' : 'Upload Material'}
-            </button>
+            <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
+              <button type="submit" className="btn btn-primary" disabled={uploading}>
+                <Upload size={15} /> {uploading ? 'Saving...' : editingId ? 'Update Material' : 'Upload Material'}
+              </button>
+              {editingId && (
+                <button type="button" className="btn btn-secondary" onClick={resetForm}>
+                  <X size={14} /> Cancel Edit
+                </button>
+              )}
+            </div>
           </form>
         </div>
       )}
@@ -291,13 +326,22 @@ export default function MaterialsSection({ user, courses, notify }) {
                             </a>
                           )}
                           {canUpload && (user.role !== 'teacher' || m.uploadedBy === user.username) && (
-                            <button
-                              type="button"
-                              className="btn btn-danger btn-sm"
-                              onClick={() => handleDelete(m._id, m.title)}
-                            >
-                              <Trash2 size={13} />
-                            </button>
+                            <>
+                              <button
+                                type="button"
+                                className="btn btn-secondary btn-sm"
+                                onClick={() => startEdit(m)}
+                              >
+                                <Pencil size={13} /> Edit
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-danger btn-sm"
+                                onClick={() => handleDelete(m._id, m.title)}
+                              >
+                                <Trash2 size={13} />
+                              </button>
+                            </>
                           )}
                         </div>
                       </td>

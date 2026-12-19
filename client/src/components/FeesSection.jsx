@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Wallet, Receipt, Trash2, Search } from 'lucide-react';
+import { Wallet, Receipt, Trash2, Search, Pencil, X } from 'lucide-react';
 import { apiFetch } from '../api';
 
 const YEARS = ['ALL', '1st Year', '2nd Year', '3rd Year'];
 const MODES = ['UPI', 'Cash', 'Bank Transfer / NEFT', 'Card / POS', 'DD / Cheque', 'Fee Adjustment'];
 
 export default function FeesSection({ user, courses, notify }) {
+  const canEditFees = user.role === 'admin' || user.role === 'principal';
   const isAdmin = user.role === 'admin';
   const [activeYear, setActiveYear] = useState('ALL');
   const [courseFilter, setCourseFilter] = useState('ALL');
@@ -13,7 +14,8 @@ export default function FeesSection({ user, courses, notify }) {
   const [data, setData] = useState({ records: [], payments: [], yearSummary: {}, record: null });
   const [loading, setLoading] = useState(false);
 
-  // Admin form
+  // Admin / Principal form
+  const [editingFee, setEditingFee] = useState(false);
   const [studentUsername, setStudentUsername] = useState('');
   const [year, setYear] = useState('1st Year');
   const [totalFee, setTotalFee] = useState('');
@@ -58,6 +60,7 @@ export default function FeesSection({ user, courses, notify }) {
         }),
       });
       notify(res.message, 'success');
+      setEditingFee(false);
       setStudentUsername('');
       setTotalFee('');
       setPaidFee('');
@@ -79,6 +82,24 @@ export default function FeesSection({ user, courses, notify }) {
     } catch (err) {
       notify(err.message, 'error');
     }
+  }
+
+  function startEditFee(r) {
+    setEditingFee(true);
+    setStudentUsername(r.studentUsername || '');
+    setYear(r.year || '1st Year');
+    setTotalFee(String(r.totalFee ?? 0));
+    setPaidFee(String(r.paidFee ?? 0));
+    setRemarks('Fee updated');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function cancelEditFee() {
+    setEditingFee(false);
+    setStudentUsername('');
+    setTotalFee('');
+    setPaidFee('');
+    setRemarks('');
   }
 
   if (user.role === 'student') {
@@ -197,9 +218,11 @@ export default function FeesSection({ user, courses, notify }) {
         })}
       </div>
 
-      {isAdmin && (
+      {canEditFees && (
         <div className="card">
-          <h2 className="card-title"><Wallet size={19} /> Record / Update Student Fee</h2>
+          <h2 className="card-title">
+            <Wallet size={19} /> {editingFee ? `Edit Fee for ${studentUsername}` : 'Record / Update Student Fee'}
+          </h2>
           <form onSubmit={handleSaveFee}>
             <div className="form-grid">
               <div className="form-group">
@@ -260,9 +283,16 @@ export default function FeesSection({ user, courses, notify }) {
                 />
               </div>
             </div>
-            <button type="submit" className="btn btn-primary" disabled={saving} style={{ marginTop: 14 }}>
-              {saving ? 'Saving...' : 'Save Fee & Generate Receipt'}
-            </button>
+            <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
+              <button type="submit" className="btn btn-primary" disabled={saving}>
+                {saving ? 'Saving...' : editingFee ? 'Update Fee & Generate Receipt' : 'Save Fee & Generate Receipt'}
+              </button>
+              {editingFee && (
+                <button type="button" className="btn btn-secondary" onClick={cancelEditFee}>
+                  <X size={14} /> Cancel Edit
+                </button>
+              )}
+            </div>
           </form>
         </div>
       )}
@@ -307,11 +337,12 @@ export default function FeesSection({ user, courses, notify }) {
                 <th>Paid Fee</th>
                 <th>Balance</th>
                 <th>Status</th>
+                {canEditFees && <th>Action</th>}
               </tr>
             </thead>
             <tbody>
               {(data.records || []).length === 0 ? (
-                <tr><td colSpan="7" style={{ textAlign: 'center', color: '#64748b' }}>No records for {activeYear}.</td></tr>
+                <tr><td colSpan="8" style={{ textAlign: 'center', color: '#64748b' }}>No records for {activeYear}.</td></tr>
               ) : (
                 data.records.map((r) => {
                   const bal = Math.max(0, Number(r.totalFee) - Number(r.paidFee));
@@ -328,6 +359,13 @@ export default function FeesSection({ user, courses, notify }) {
                           {bal === 0 ? 'Cleared' : 'Pending'}
                         </span>
                       </td>
+                      {canEditFees && (
+                        <td>
+                          <button type="button" className="btn btn-secondary btn-sm" onClick={() => startEditFee(r)}>
+                            <Pencil size={13} /> Edit
+                          </button>
+                        </td>
+                      )}
                     </tr>
                   );
                 })

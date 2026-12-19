@@ -6,7 +6,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const compression = require('compression');
 const rateLimit = require('express-rate-limit');
-const { initDatabase, getDbMode } = require('./db/store');
+const { initDatabase, getDbMode, getDbError } = require('./db/store');
 
 const authRoutes = require('./routes/auth');
 const courseRoutes = require('./routes/courses');
@@ -60,6 +60,7 @@ app.get('/api/health', (req, res) => {
     ok: true,
     service: 'PES College Portal API',
     dbMode: getDbMode(),
+    dbError: getDbError() || undefined,
     uptimeSeconds: Math.floor(process.uptime()),
   });
 });

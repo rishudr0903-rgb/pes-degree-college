@@ -11,6 +11,7 @@ const DATA_DIR = process.env.VERCEL
 const DATA_FILE = path.join(DATA_DIR, 'db.json');
 
 let mode = 'local-json'; // 'mongodb' | 'local-json'
+let dbError = '';
 let memoryDb = null;
 let initPromise = null;
 
@@ -87,12 +88,16 @@ async function initDatabase() {
           socketTimeoutMS: 45000,
         });
         mode = 'mongodb';
+        dbError = '';
         console.log('Connected to MongoDB with connection pool (maxPoolSize=100).');
         await seedMongoIfEmpty();
         return;
       } catch (err) {
+        dbError = err.message || 'MongoDB connection failed';
         console.warn('MongoDB connection failed, falling back to Local JSON Store:', err.message);
       }
+    } else {
+      dbError = 'MONGODB_URI is not set in environment variables';
     }
     mode = 'local-json';
     loadLocalDb();
@@ -103,6 +108,10 @@ async function initDatabase() {
 
 function getDbMode() {
   return mode;
+}
+
+function getDbError() {
+  return dbError;
 }
 
 function matchesFilter(doc, filter = {}) {
@@ -232,6 +241,7 @@ function createCollectionAdapter(collectionKey, MongooseModel) {
 module.exports = {
   initDatabase,
   getDbMode,
+  getDbError,
   db: {
     courses: createCollectionAdapter('courses', models.Course),
     users: createCollectionAdapter('users', models.User),

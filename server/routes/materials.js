@@ -189,6 +189,33 @@ router.get('/:id/download', authenticateToken, async (req, res) => {
   }
 });
 
+// PUT /api/materials/:id (Edit material title, description, course, semester, subject)
+router.put('/:id', authenticateToken, requireRole('teacher', 'principal', 'admin'), async (req, res) => {
+  try {
+    const material = await db.studyMaterials.findById(req.params.id);
+    if (!material) return res.status(404).json({ error: 'Study material not found.' });
+
+    if (req.user.role === 'teacher' && material.uploadedBy !== req.user.username) {
+      return res.status(403).json({ error: 'Teachers can only edit their own uploaded files.' });
+    }
+
+    const { title, description, course, semester, subject } = req.body || {};
+    const updates = {};
+    if (title !== undefined && String(title).trim()) updates.title = String(title).trim();
+    if (description !== undefined) updates.description = String(description).trim();
+    if (semester !== undefined && String(semester).trim()) updates.semester = String(semester).trim().toUpperCase();
+    if (subject !== undefined && String(subject).trim()) updates.subject = String(subject).trim().toUpperCase();
+    if (course !== undefined && req.user.role !== 'teacher' && String(course).trim()) {
+      updates.course = String(course).trim().toUpperCase();
+    }
+
+    const updated = await db.studyMaterials.updateOne({ _id: req.params.id }, updates);
+    return res.json({ message: `Updated "${updated.title}".`, material: updated });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to update study material.' });
+  }
+});
+
 // DELETE /api/materials/:id
 router.delete('/:id', authenticateToken, requireRole('teacher', 'principal', 'admin'), async (req, res) => {
   try {

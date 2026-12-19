@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Users, UserPlus, Trash2, Search } from 'lucide-react';
+import { Users, UserPlus, Trash2, Search, Pencil, X } from 'lucide-react';
 import { apiFetch } from '../api';
 
 export default function UsersSection({ user, courses, notify }) {
@@ -9,7 +9,8 @@ export default function UsersSection({ user, courses, notify }) {
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Form
+  // Add / Edit Form
+  const [editingId, setEditingId] = useState(null);
   const [role, setRole] = useState('student');
   const [username, setUsername] = useState('');
   const [fullName, setFullName] = useState('');
@@ -42,32 +43,64 @@ export default function UsersSection({ user, courses, notify }) {
     loadUsers();
   }, [roleFilter, courseFilter]);
 
-  async function handleCreateUser(e) {
+  function resetForm() {
+    setEditingId(null);
+    setRole('student');
+    setUsername('');
+    setFullName('');
+    setEmail('');
+    setPassword('');
+    setCourse(user.role === 'teacher' ? user.course : (courses[0]?.code || 'BCA'));
+    setSemester('I');
+    setYear('1st Year');
+    setSubjects('');
+    setMobileNumber('');
+  }
+
+  function startEdit(u) {
+    setEditingId(u.id);
+    setRole(u.role || 'student');
+    setUsername(u.username || '');
+    setFullName(u.fullName || '');
+    setEmail(u.email || '');
+    setPassword('');
+    setCourse(u.course || (courses[0]?.code || 'BCA'));
+    setSemester(u.semester || 'I');
+    setYear(u.year || '1st Year');
+    setSubjects(Array.isArray(u.subjects) ? u.subjects.join(', ') : '');
+    setMobileNumber(u.mobileNumber || '');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function handleSaveUser(e) {
     e.preventDefault();
     setSaving(true);
     try {
-      const res = await apiFetch('/users', {
-        method: 'POST',
-        body: JSON.stringify({
-          username,
-          fullName,
-          email,
-          password,
-          role,
-          course,
-          year,
-          semester,
-          subjects,
-          mobileNumber,
-        }),
-      });
+      const payload = {
+        fullName,
+        email,
+        course,
+        year,
+        semester,
+        subjects,
+        mobileNumber,
+      };
+      if (password.trim()) {
+        payload.password = password;
+      }
+
+      const res = editingId
+        ? await apiFetch(`/users/${editingId}`, {
+            method: 'PUT',
+            body: JSON.stringify(payload),
+          })
+        : await apiFetch('/users', {
+            method: 'POST',
+            body: JSON.stringify({ ...payload, username, role, password }),
+          });
+
       notify(res.message, 'success');
-      setUsername('');
-      setFullName('');
-      setEmail('');
-      setPassword('');
-      setSubjects('');
-      setMobileNumber('');
+      resetForm();
       await loadUsers();
     } catch (err) {
       notify(err.message, 'error');
@@ -81,6 +114,7 @@ export default function UsersSection({ user, courses, notify }) {
     try {
       const res = await apiFetch(`/users/${id}`, { method: 'DELETE' });
       notify(res.message, 'success');
+      if (editingId === id) resetForm();
       await loadUsers();
     } catch (err) {
       notify(err.message, 'error');
@@ -90,8 +124,11 @@ export default function UsersSection({ user, courses, notify }) {
   return (
     <div>
       <div className="card">
-        <h2 className="card-title"><UserPlus size={19} /> Add New Student / Teacher Account</h2>
-        <form onSubmit={handleCreateUser}>
+        <h2 className="card-title">
+          <UserPlus size={19} />{' '}
+          {editingId ? `Edit Account: ${username}` : 'Add New Student / Teacher Account'}
+        </h2>
+        <form onSubmit={handleSaveUser}>
           <div className="form-grid">
             <div className="form-group">
               <label>Role</label>
@@ -99,7 +136,7 @@ export default function UsersSection({ user, courses, notify }) {
                 className="form-control"
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                disabled={user.role === 'teacher'}
+                disabled={user.role === 'teacher' || Boolean(editingId)}
               >
                 <option value="student">Student</option>
                 {user.role !== 'teacher' && <option value="teacher">Teacher</option>}
@@ -113,6 +150,7 @@ export default function UsersSection({ user, courses, notify }) {
                 placeholder="e.g. U21ME24S0099"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
+                disabled={Boolean(editingId)}
                 required
               />
             </div>
@@ -137,14 +175,14 @@ export default function UsersSection({ user, courses, notify }) {
               />
             </div>
             <div className="form-group">
-              <label>Password (min 6 chars) *</label>
+              <label>{editingId ? 'New Password (leave blank to keep)' : 'Password (min 6 chars) *'}</label>
               <input
                 className="form-control"
                 type="password"
-                placeholder="Min 6 characters"
+                placeholder={editingId ? 'Leave blank to keep current' : 'Min 6 characters'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                required
+                required={!editingId}
               />
             </div>
             <div className="form-group">
@@ -199,9 +237,16 @@ export default function UsersSection({ user, courses, notify }) {
               />
             </div>
           </div>
-          <button type="submit" className="btn btn-primary" disabled={saving} style={{ marginTop: 14 }}>
-            {saving ? 'Creating...' : 'Create Account'}
-          </button>
+          <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
+            <button type="submit" className="btn btn-primary" disabled={saving}>
+              {saving ? 'Saving...' : editingId ? 'Update Account' : 'Create Account'}
+            </button>
+            {editingId && (
+              <button type="button" className="btn btn-secondary" onClick={resetForm}>
+                <X size={14} /> Cancel Edit
+              </button>
+            )}
+          </div>
         </form>
       </div>
 
@@ -258,8 +303,8 @@ export default function UsersSection({ user, courses, notify }) {
                 <th>Role</th>
                 <th>Course · Year · Sem</th>
                 <th>Subjects</th>
-                <th>Email</th>
-                {(user.role === 'admin' || user.role === 'principal') && <th>Action</th>}
+                <th>Email / Mobile</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -274,10 +319,20 @@ export default function UsersSection({ user, courses, notify }) {
                     {u.semester && ` · Sem ${u.semester}`}
                   </td>
                   <td>{(u.subjects || []).join(', ') || '-'}</td>
-                  <td>{u.email || '-'}</td>
-                  {(user.role === 'admin' || user.role === 'principal') && (
-                    <td>
-                      {u.role !== 'admin' && (
+                  <td>
+                    <div>{u.email || '-'}</div>
+                    {u.mobileNumber && <small style={{ color: '#64748b' }}>{u.mobileNumber}</small>}
+                  </td>
+                  <td>
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => startEdit(u)}
+                      >
+                        <Pencil size={13} /> Edit
+                      </button>
+                      {(user.role === 'admin' || user.role === 'principal') && u.role !== 'admin' && (
                         <button
                           type="button"
                           className="btn btn-danger btn-sm"
@@ -286,8 +341,8 @@ export default function UsersSection({ user, courses, notify }) {
                           <Trash2 size={13} />
                         </button>
                       )}
-                    </td>
-                  )}
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>
